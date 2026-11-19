@@ -24,9 +24,14 @@ export default function PromoBanner() {
   }, []);
   const p = PROMOS[i];
   return (
-    <div className="promo-band" onMouseEnter={() => (paused.current = true)} onMouseLeave={() => (paused.current = false)}>
-      <button className="pa pa-l" onClick={() => go(-1)} aria-label="Previous promotion">‹</button>
-      <div className="promo" style={{ background: `linear-gradient(120deg, hsl(${p.hue} 75% 36%), hsl(${p.hue + 22} 85% 52%))` }}>
+   <div
+  className="promo-band"
+  style={{ background: `linear-gradient(120deg, hsl(${p.hue} 75% 36%), hsl(${p.hue + 22} 85% 52%))` }}
+  onMouseEnter={() => (paused.current = true)}
+  onMouseLeave={() => (paused.current = false)}
+>
+  <button className="pa pa-l" onClick={() => go(-1)} aria-label="Previous promotion">‹</button>
+  <div className="promo">
         <div className="pt">
           <div className="pk">{p.title}</div>
           <div className="ph1">{p.head}</div>
