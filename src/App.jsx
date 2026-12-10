@@ -7,7 +7,6 @@ import "./styles/App.css";
 import { AuthProvider, RequireAuth } from "./context/AuthContext.jsx";
 import Header from "./components/Header.jsx";
 import Footer from "./components/Footer.jsx";
-import ThemeSwitcher from "./components/ThemeSwitcher.jsx";
 
 import HomePage from "./pages/HomePage.jsx";
 import BrowsePage from "./pages/BrowsePage.jsx";
@@ -17,6 +16,7 @@ import ResultsPage from "./pages/ResultsPage.jsx";
 import SellPage from "./pages/SellPage.jsx";
 import LoginPage from "./pages/LoginPage.jsx";
 import LotDetailPage from "./pages/LotDetailPage.jsx";
+import AboutPage from "./pages/AboutPage.jsx";
 
 // Every page of the site is listed here. To add a page: create it in
 // src/pages, import it above and add a <Route> below.
@@ -35,6 +35,7 @@ export default function App() {
           <Route path="/calendar" element={<CalendarPage />} />
           <Route path="/results" element={<ResultsPage />} />
           <Route path="/lot/:id" element={<LotDetailPage />} />
+          <Route path="/about" element={<AboutPage />} />
           <Route path="/login" element={<LoginPage />} />
           <Route
             path="/sell"
@@ -42,7 +43,6 @@ export default function App() {
           />
         </Routes>
         <Footer />
-        <ThemeSwitcher />
       </HashRouter>
     </AuthProvider>
   );

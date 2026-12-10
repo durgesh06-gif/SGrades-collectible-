@@ -1,13 +1,25 @@
 import { categories } from "../data/categories.js";
+import { auctions } from "../data/auctions.js";
 
-// Row of category pills used on the Browse page.
 export default function CategoryStrip({ active, setActive }) {
+  const countFor = (cat) =>
+    cat === "All"
+      ? auctions.length
+      : auctions.filter((a) => a.cat.toLowerCase() === cat.toLowerCase()).length;
+
   return (
     <div className="container py-3 overflow-auto">
-      <div className="d-flex gap-2 flex-nowrap">
+      <div className="cat-bar">
         {["All", ...categories].map((c) => (
-          <button key={c} onClick={() => setActive(c)}
-            className={`btn btn-sm rounded-pill text-nowrap ${active === c ? "btn-dark" : "btn-outline-dark"}`}>{c}</button>
+          <button
+            key={c}
+            type="button"
+            onClick={() => setActive(c)}
+            className={`cat-tab ${active === c ? "on" : ""}`}
+          >
+            <span>{c}</span>
+            <span className="cat-count">{countFor(c)}</span>
+          </button>
         ))}
       </div>
     </div>
