@@ -510,7 +510,11 @@ h1, h2, h3, h4, h5, h6, .h1, .h2, .h3, .h4, .h5, .h6 {
   gap: 1.5rem;
   flex-wrap: nowrap;
   border-bottom: 1px solid var(--line);
+  overflow-x: auto;                 /* scroll sideways on small screens */
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
 }
+.cat-bar::-webkit-scrollbar { display: none; }
 .cat-tab {
   background: none;
   border: 0;
@@ -939,3 +943,197 @@ h1, h2, h3, h4, h5, h6, .h1, .h2, .h3, .h4, .h5, .h6 {
   font-weight: 600;
 }
 
+
+/* =========================================================
+   RESPONSIVE LAYOUT
+   Breakpoints (same as Bootstrap): 1600 / 1200 / 992 / 768 / 576 / 360
+   Everything below only changes how the site looks on a given
+   screen size. Edit the numbers here to tune a breakpoint.
+   ========================================================= */
+
+/* ---------- Safety net: nothing may be wider than the screen ---------- */
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+body { overflow-x: hidden; }
+img, svg, video, canvas { max-width: 100%; }
+img, video { height: auto; }
+.min-w-0 { min-width: 0; }                 /* lets long titles truncate inside grids */
+h1, h2, h3, h4, h5, h6, .lot-title, .cn { overflow-wrap: anywhere; }
+
+/* ---------- Header: Log in / Register stay on the top bar ---------- */
+.header-actions { margin-left: auto; flex-wrap: nowrap; flex-shrink: 0; }
+.header-actions .theme-toggle { margin: 0; }
+.header-user { max-width: 160px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.navbar-toggler { margin-left: 0.5rem; }
+.auth-submit:disabled { opacity: 0.6; }
+.btn-gold:active { background: var(--accent-hover); border-color: var(--accent-hover); color: #fcfaf6; }
+
+/* ---------- Large monitors (1600px and up) ---------- */
+@media (min-width: 1600px) {
+  .container { max-width: 1480px; }
+}
+
+/* ---------- Laptops / small desktops (below 1200px) ---------- */
+@media (max-width: 1199.98px) {
+  .brand { font-size: 1.6rem; }
+  .masthead .nav-link { padding: 0.5rem 0.55rem; }
+  .masthead-search { min-width: 170px; }
+}
+
+/* ---------- Desktop menu (992px and up): menu, then actions on one line ---------- */
+@media (min-width: 992px) {
+  .navbar-expand-lg .navbar-collapse { order: 1; }
+  .header-actions { order: 2; margin-left: 0.75rem; }
+}
+
+/* ---------- Tablets and below (under 992px): menu drops below the bar ---------- */
+@media (max-width: 991.98px) {
+  .masthead .navbar-collapse {
+    margin-top: 0.5rem;
+    border-top: 1px solid var(--line);
+  }
+  .masthead .navbar-collapse.show,
+  .masthead .navbar-collapse.collapsing {
+    max-height: calc(100vh - 120px);
+    max-height: calc(100dvh - 120px);
+    overflow-y: auto;
+  }
+  .masthead .navbar-nav { padding: 0.25rem 0; }
+  .masthead .nav-link {
+    padding: 0.7rem 0;
+    border-bottom: 1px solid var(--line);
+  }
+  .masthead .nav-link.active { color: var(--accent); }
+  .masthead .nav-link.active::after { display: none; }
+  .masthead .navbar-collapse form { width: 100%; margin: 0.75rem 0 0.5rem; }
+  .masthead-search { min-width: 0; width: 100%; }
+  .auc-menu {
+    min-width: 0;
+    width: 100%;
+    box-shadow: none;
+    border-width: 0 0 0 2px;
+    margin-bottom: 0.25rem;
+  }
+  .slide { flex-basis: 46%; }
+}
+
+/* ---------- Tablets, portrait (768px to 991px): tighten the calendar table ---------- */
+@media (min-width: 768px) and (max-width: 991.98px) {
+  .cg, .hc.g { width: 84px; }
+  .cd2, .hc.d { width: 226px; }
+  .tw, .hc.t { width: 84px; }
+}
+
+/* ---------- Large phones and below (under 768px) ---------- */
+@media (max-width: 767.98px) {
+  /* 16px inputs stop iPhones from zooming in when you tap a field */
+  .form-control, .form-control-sm, .form-select, .form-select-sm, .masthead-search { font-size: 16px !important; }
+
+  .feature-meta-bar { flex-direction: column; align-items: flex-start; }
+  .feature-tabs { max-width: 100%; overflow-x: auto; scrollbar-width: none; }
+  .feature-tabs::-webkit-scrollbar { display: none; }
+  .feature-tab { white-space: nowrap; }
+  .feature-plate { padding: 8px; }
+  .feature-plate-img { aspect-ratio: 1 / 1; padding: 8px; }
+
+  .cat-bar { gap: 1.1rem; }
+  .section-head { flex-wrap: wrap; gap: 0.35rem 1rem; }
+
+  .sl-prev { left: 4px; }
+  .sl-next { right: 4px; }
+  .slide { flex-basis: 62%; }
+
+  .video-frame { padding: 8px; }
+  .about-cta { padding: 1.5rem; }
+}
+
+/* ---------- Phones (under 576px) ---------- */
+@media (max-width: 575.98px) {
+  .dispatch-bar { font-size: 0.62rem; letter-spacing: 0.03em; }
+  .brand { font-size: 1.45rem; }
+  .header-actions { gap: 0.35rem !important; }
+  .header-actions .btn { padding: 0.3rem 0.55rem; font-size: 0.76rem; }
+  .theme-toggle { width: 28px; height: 28px; }
+  .navbar-toggler { padding: 0.25rem 0.45rem; }
+
+  .agrid { grid-template-columns: 1fr; }
+  .acard { min-height: 190px; padding: 14px; }
+  .cdw { gap: 12px; }
+  .cdw b { font-size: 1.2rem; }
+  .slider .acard { flex-basis: min(265px, 82%); }
+  .slide { flex-basis: 78%; }
+
+  .ledger-row { grid-template-columns: 48px 1fr auto; gap: 10px; }
+  .ledger-thumb { width: 48px; height: 48px; }
+  .ledger-row .price { font-size: 0.95rem; }
+
+  .db { width: 58px; }
+  .db b { font-size: 1.15rem; }
+  .cb { padding: 8px 10px; gap: 6px 8px; }
+  .cn { font-size: 1rem; }
+  .cd2 { flex-wrap: wrap; }
+  .dots { display: none; }
+
+  /* Browse / Results cards: smaller text so two columns fit */
+  .lot .card-body { padding: 0.6rem !important; }
+  .lot .lot-title { font-size: 0.92rem; }
+  .lot .fs-5 { font-size: 1rem !important; }
+  .lot-meta-line { font-size: 0.6rem; }
+  .lot.flex-row > .ph { width: 112px !important; }          /* Results list view */
+  .mono.fs-2 { font-size: 1.6rem !important; }              /* Lot page: current bid */
+
+  .gs { grid-template-columns: repeat(5, 1fr); }
+  .gs + div { flex-wrap: wrap; justify-content: flex-start !important; gap: 0.25rem 0.9rem; }
+
+  .about-title { font-size: 1.9rem; }
+  .def-row { padding: 0.75rem 0; }
+
+  .modal-dialog { margin: 0.5rem; }
+  .table td, .table th { padding: 0.4rem 0.5rem; word-break: break-word; }
+
+  /* Login / Register */
+  .auth-shell { max-width: 100%; }
+  .auth-card .card-body { padding: 1.25rem !important; }
+  .auth-header h1 { font-size: 1.5rem; }
+  .auth-tab { font-size: 0.7rem; letter-spacing: 0.03em; padding: 10px 6px; }
+  .auth-submit { min-height: 46px; font-size: 0.95rem; }
+}
+
+/* ---------- Small phones (under 400px): one lot per row ---------- */
+@media (max-width: 399.98px) {
+  .lot-grid > .col-6 { flex: 0 0 100%; max-width: 100%; }
+  .lot.flex-row > .ph { width: 96px !important; }
+}
+
+/* ---------- Very small phones (under 360px) ---------- */
+@media (max-width: 359.98px) {
+  .brand { font-size: 1.25rem; }
+  .header-actions .btn { padding: 0.25rem 0.4rem; font-size: 0.7rem; }
+  .navbar-toggler .small { font-size: 0.7rem; }
+  .feature-headline { font-size: 1.6rem; }
+}
+
+/* ---------- Phones turned sideways: do not let the sticky header eat the screen ---------- */
+@media (max-height: 480px) and (orientation: landscape) {
+  header.sticky-top { position: static; }
+}
+
+/* ---------- Touch screens: bigger tap targets, no arrow buttons (swipe instead) ---------- */
+@media (pointer: coarse) {
+  .btn:not(.btn-link) {
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .header-actions .btn { min-height: 38px; }
+  .theme-toggle { width: 38px; height: 38px; }
+  .dropdown-item, .cat-tab, .feature-tab, .auth-tab { min-height: 44px; }
+  .save { width: 2.25rem; height: 2.25rem; }
+  .chip { padding: 6px 12px; }
+}
+@media (hover: none) {
+  .sl-btn { display: none; }
+}
+
+/* ---------- Notched phones: keep the footer clear of the home bar ---------- */
+.site-footer { padding-bottom: calc(1.5rem + env(safe-area-inset-bottom, 0px)); }

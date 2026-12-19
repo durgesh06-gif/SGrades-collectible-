@@ -190,7 +190,7 @@ export default function ResultsPage() {
               </div>
 
               {shown.length === 0 && <p className="text-muted">No archived results match your filters.</p>}
-              <div className="row g-3">
+              <div className="row g-3 lot-grid">
                 {shown.map((a) => (
                   <div key={a.id} className={view === "grid" ? "col-6 col-xl-4" : "col-12"}>
                     <div

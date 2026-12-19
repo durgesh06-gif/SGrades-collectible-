@@ -1,4 +1,5 @@
-import { Link, NavLink, useNavigate } from "react-router-dom";
+import { useEffect } from "react";
+import { Link, NavLink, useLocation, useNavigate } from "react-router-dom";
 import { useAuth } from "../context/AuthContext.jsx";
 import ThemeSwitcher from "./ThemeSwitcher.jsx";
 
@@ -12,7 +13,16 @@ const AUCTION_MENU = [
 
 export default function Header({ query, setQuery }) {
   const navigate = useNavigate();
+  const { pathname } = useLocation();
   const { user, logout } = useAuth();
+
+  // On phones/tablets the menu stays open after a tap. Close it when the page changes.
+  useEffect(() => {
+    document.getElementById("nav")?.classList.remove("show");
+    const toggler = document.querySelector('[data-bs-target="#nav"]');
+    toggler?.classList.add("collapsed");
+    toggler?.setAttribute("aria-expanded", "false");
+  }, [pathname]);
 
   return (
     <header className="sticky-top">
@@ -27,11 +37,35 @@ export default function Header({ query, setQuery }) {
           <Link className="navbar-brand brand me-4" to="/">
             Collecta <span className="brand-sub d-none d-xl-inline">Est. Auction House</span>
           </Link>
+          {/* Log in / Register / theme: kept outside the collapsible menu so they are always visible */}
+          <div className="header-actions d-flex align-items-center gap-2">
+            {user ? (
+              <>
+                <span className="mono small text-muted header-user d-none d-md-inline">{user.name}</span>
+                <button
+                  type="button"
+                  className="btn btn-sm btn-outline-dark"
+                  onClick={() => { logout(); navigate("/"); }}
+                >
+                  Log out
+                </button>
+              </>
+            ) : (
+              <>
+                <Link className="btn btn-sm btn-outline-dark" to="/login" state={{ mode: "login" }}>Log in</Link>
+                <Link className="btn btn-sm btn-gold" to="/login" state={{ mode: "register" }}>Register</Link>
+              </>
+            )}
+            <ThemeSwitcher />
+          </div>
+
           <button
             className="navbar-toggler"
             type="button"
             data-bs-toggle="collapse"
             data-bs-target="#nav"
+            aria-controls="nav"
+            aria-expanded="false"
             aria-label="Toggle navigation"
           >
             <span className="small mono">Menu</span>
@@ -75,20 +109,6 @@ export default function Header({ query, setQuery }) {
               />
             </form>
 
-            <div className="d-flex align-items-center gap-2">
-              {user ? (
-                <>
-                  <span className="mono small text-muted me-1">{user.name}</span>
-                  <button className="btn btn-sm btn-outline-dark" onClick={() => { logout(); navigate("/"); }}>Log out</button>
-                </>
-              ) : (
-                <>
-                  <Link className="btn btn-sm btn-outline-dark" to="/login">Log in</Link>
-                  <Link className="btn btn-sm btn-gold" to="/login" state={{ mode: "register" }}>Register</Link>
-                </>
-              )}
-              <ThemeSwitcher />
-            </div>
           </div>
         </div>
       </nav>

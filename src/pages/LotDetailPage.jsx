@@ -60,7 +60,7 @@ export default function LotDetailPage() {
           <h1 className="h2 mb-3">{item.title}</h1>
 
           <div className="p-3 mb-4 border" style={{ background: "var(--card)" }}>
-            <div className="d-flex justify-content-between align-items-baseline pb-3 mb-3 border-bottom">
+            <div className="d-flex flex-wrap gap-2 justify-content-between align-items-baseline pb-3 mb-3 border-bottom">
               <div>
                 <div className="kicker">Current Bid</div>
                 <div className="mono fs-2 fw-bold">{money(current)}</div>

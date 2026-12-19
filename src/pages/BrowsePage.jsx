@@ -72,7 +72,7 @@ export default function BrowsePage({ query, setQuery }) {
         {list.length === 0 && (
           <div className="alert alert-light">No lots match these criteria. Adjust your filters or reset the catalog view.</div>
         )}
-        <div className="row g-3">
+        <div className="row g-3 lot-grid">
           {list.map((a) => <AuctionCard key={a.id} item={a} />)}
         </div>
       </div>

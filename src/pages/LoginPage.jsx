@@ -38,11 +38,12 @@ export default function LoginPage() {
     confirmPassword: false,
   });
 
+  // Header "Log in" / "Register" buttons pass a mode. location.key changes on every click,
+  // so the form switches even when you are already on this page.
   useEffect(() => {
-    if (location.state?.mode === "register" || location.state?.mode === "login") {
-      switchMode(location.state.mode);
-    }
-  }, [location.state?.mode]);
+    const m = location.state?.mode;
+    if (m === "register" || m === "login") switchMode(m);
+  }, [location.state?.mode, location.key]);
 
   const validateField = (key, value, currentMode = mode, currentForm = form) => {
     const trimmed = value.trim();
@@ -422,7 +423,7 @@ export default function LoginPage() {
                 </div>
               )}
 
-              <button className="btn btn-gold w-100 py-2 mt-1" type="submit">
+              <button className="btn btn-gold auth-submit w-100 py-2 mt-1" type="submit">
                 {mode === "login" ? "Sign In to Saleroom" : "Complete Registration"}
               </button>
 

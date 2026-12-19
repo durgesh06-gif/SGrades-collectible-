@@ -49,3 +49,15 @@ src/
 - The auction countdowns use a pretend clock (`hooks/useDemoClock.js`) so the sample auctions always look live.
 - The images are simple SVG drawings made for this demo, not photos.
 - The site is a demo and is not affiliated with any real auction house.
+
+## Responsive layout
+
+All screen-size rules live in one block at the bottom of `src/styles/App.css`
+(search for "RESPONSIVE LAYOUT"). Breakpoints follow Bootstrap:
+1600 / 1200 / 992 (menu collapses) / 768 / 576 (phones) / 400 / 360.
+
+- **Header:** Log in, Register and the theme button stay on the top bar on every screen size.
+  The page links move into the Menu button below 992px and close after you tap one.
+- **Phones:** one auction card per row, scrollable category bar and tabs, 16px form inputs
+  (stops iPhone zoom), larger tap targets on touch screens.
+- **Edit a breakpoint:** change the number in the matching `@media (max-width: ...)` line.
